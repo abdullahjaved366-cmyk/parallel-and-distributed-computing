@@ -1,14 +1,15 @@
-# Chapter 02 - Thread-Based Parallelism and Synchronization
+# Chapter 2: Threaded Localhost Port and Service Checker
 
-This folder adds an original multithreading example alongside the Chapter 2 synchronization scripts (such as `Barrier.py`, `Condition.py`, `Event.py`, and thread/lock demos).
+A multithreaded TCP port and service checker restricted to localhost (`127.0.0.1`), ports `1-1024`.
 
-## Custom Example: `parking_semaphore_demo.py`
+- **`queue.Queue`:** Distributes port numbers to 24 worker threads and uses sentinel values (`None`) for clean shutdown.
+- **`threading.Lock`:** Protects shared result updates. Each worker collects its findings locally and acquires the lock once at the end to minimize contention.
+- **Service lookup:** Attempts to map open TCP ports to service names using `socket.getservbyport()`.
 
-Simulates **6 vehicles sharing 2 parking spots** concurrently using Python's `threading` module:
+## Requirement
 
-- **`threading.BoundedSemaphore(2)`:** Allows at most 2 vehicles to occupy parking spots at the same time; waiting threads proceed automatically when a spot frees up.
-- **`threading.Lock()`:** Coordinates console output so status messages from different threads do not overlap.
-- **`with` context managers:** Acquire and safely release both the semaphore and the lock automatically.
-- **`threading.Thread()` and `join()`:** Launch one thread per vehicle and wait for all threads to complete before reporting total elapsed time.
+Uses Python standard-library modules only (no extra packages needed).
 
-**Purpose:** Show how semaphores limit concurrent access to a scarce shared resource while locks keep shared output clean.
+## Run
+
+From this directory, run `py main.py` (or `python main.py`).
