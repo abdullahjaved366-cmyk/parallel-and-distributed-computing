@@ -1,0 +1,5 @@
+2026-12-25 12:00:05 [INFO] Order 1041 validated
+2026-12-25 12:00:09 [INFO] Payment gateway responded 200
+2026-12-25 12:01:22 [WARNING] Retry scheduled for order 1042
+2026-12-25 12:02:01 [ERROR] Card authorization declined for order 1042
+2026-12-25 12:02:45 [INFO] Order 1043 completed

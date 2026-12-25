@@ -1,0 +1,5 @@
+2026-12-25 10:00:01 [INFO] User login started
+2026-12-25 10:00:03 [WARNING] Password attempt failed once
+2026-12-25 10:00:07 [ERROR] Account locked after repeated failures
+2026-12-25 10:01:12 [INFO] Admin unlocked account
+2026-12-25 10:02:00 [INFO] Session closed normally
